@@ -1,0 +1,52 @@
+# Pages CMS — https://pagescms.org/
+# Edita data/links.json: adicionar, remover, reordenar e ativar/desativar links.
+# Cada salvamento vira um commit no repositório e o GitHub Pages republica sozinho.
+
+media:
+  input: assets
+  output: /assets
+
+content:
+  - name: links
+    label: Página de Links
+    type: file
+    path: data/links.json
+    format: json
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: subtitulo
+        label: Subtítulo
+        type: string
+      - name: descricao
+        label: Descrição
+        type: string
+      - name: slogan
+        label: Slogan (rodapé)
+        type: string
+      - name: links
+        label: Links (na ordem da página)
+        type: object
+        list: true
+        fields:
+          - name: rotulo
+            label: Rótulo do botão
+            type: string
+            required: true
+          - name: descricao
+            label: Descrição curta (abaixo do rótulo)
+            type: string
+          - name: url
+            label: URL
+            type: string
+            required: true
+          - name: destaque
+            label: Destaque (botão grená)
+            type: boolean
+            default: false
+          - name: ativo
+            label: Visível na página
+            type: boolean
+            default: true
